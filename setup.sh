@@ -56,8 +56,12 @@ sudo -i bash -c "cd ~deck/deck-tailscale && bash tailscale.sh"
 source /etc/profile.d/tailscale.sh
 
 # 5. Join the tailnet. QR code + sign-in happen here.
+#    Run via sudo with the full path: on a fresh install the deck user is
+#    not yet the tailscale operator, so a plain `tailscale up` fails with
+#    "Access denied: checkprefs access denied". sudo's PATH also lacks
+#    /opt/tailscale, hence the absolute path.
 echo "==> Joining your Tailscale network - scan the QR code and sign in"
-tailscale up --qr --operator=deck --ssh
+sudo /opt/tailscale/tailscale up --qr --operator=deck --ssh
 
 # 6. Report the address Valor needs.
 echo
