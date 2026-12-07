@@ -16,7 +16,11 @@ cd "${dir}"
 echo -n "Getting version..."
 
 # get info for the latest version of Tailscale
-tarball="$(curl -s 'https://pkgs.tailscale.com/stable/?mode=json' | jq -r .Tarballs.amd64)"
+case "$(uname -m)" in
+  aarch64|arm64) TS_ARCH=arm64 ;;
+  *) TS_ARCH=amd64 ;;
+esac
+tarball="$(curl -s 'https://pkgs.tailscale.com/stable/?mode=json' | jq -r ".Tarballs.${TS_ARCH}")"
 version="$(echo ${tarball} | cut -d_ -f2)"
 
 echo "got ${version}."
